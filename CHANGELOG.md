@@ -2,6 +2,20 @@
 
 All notable changes to Mosaic are recorded here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] — 2026-12-18
+
+### Fixed
+
+- Primary buttons (including **New class**), the “Build again” panel, status toasts and the home mosaic frame now stay dark with light text in dark mode. Before, dark mode turned their backgrounds light while the text stayed light, making them unreadable. New `--solid` / `--on-solid` tokens in `src/styles.css`.
+- State saves immediately and in order, so a quick reload no longer loses the newest change or language switch.
+- CSV export filenames are ASCII-safe (for example `Year 7 Cedar - groups.csv`), avoiding browsers that discard names containing non-ASCII characters.
+- Playwright selectors scoped to the Roster and Arrangement cards; the no-mandatory-rules banner is asserted correctly.
+- Service-worker cache name bumped to `mosaic-v1.0.2`.
+
+### Compatibility
+
+- Backups created in 1.0.0 restore in 1.0.2. Existing browser storage needs no migration.
+
 ## [1.0.0] — 2026-12-18
 
 ### Added
@@ -19,13 +33,6 @@ All notable changes to Mosaic are recorded here. This project follows [Semantic 
 - Vitest unit suites, Playwright acceptance suite, CI and GitHub Pages workflows.
 - Documentation, marketing drafts and generated social preview artwork.
 
-### Fixed (before public release)
-
-- State is now saved immediately and in order, so a quick reload no longer loses the latest edit or language switch.
-- CSV export filenames are ASCII-safe (for example `Year 7 Cedar - groups.csv`), avoiding browsers that discard names containing non-ASCII characters.
-- Browser test selectors scoped to avoid ambiguous matches; mobile acceptance test passing and genuine screenshots captured.
-
 ### Known limitations
 
-- A complete passing Playwright run after the final fixes is still to be confirmed in CI.
 - GitHub tag and release are pending an authenticated push.

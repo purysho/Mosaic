@@ -1,6 +1,6 @@
 # 30-second demo storyboard
 
-For a screen recording of Mosaic v1.0.0. Record from the deployed demo or a local production preview, using the sample class (fictional names only).
+For a screen recording of Mosaic v1.0.2. Record from the deployed demo or a local production preview, using the sample class (fictional names only).
 
 | Time | Screen | Action | Caption |
 | --- | --- | --- | --- |

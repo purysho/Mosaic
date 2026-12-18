@@ -30,4 +30,4 @@ Teachers, tutors, pastoral leads and youth-group leaders who group students regu
 
 ## Status (do not publish as a live demo link yet)
 
-Version 1.0.0. Source at <https://github.com/purysho/Mosaic>. Public Pages demo pending first push and deployment.
+Version 1.0.2. Source at <https://github.com/purysho/Mosaic>. Public Pages demo pending first push and deployment.

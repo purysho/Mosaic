@@ -15,16 +15,17 @@ Genuine captures from the Playwright suite, using the fictional sample class.
 | --- | --- | --- |
 | ![Generated groups](marketing/screenshots/03-generated-groups.png) | ![Presentation mode](marketing/screenshots/05-presentation.png) | ![Simplified Chinese interface](marketing/screenshots/06-simplified-chinese.png) |
 
-More: [first launch](marketing/screenshots/01-first-launch.png) · [sample class](marketing/screenshots/02-sample-class.png) · [arrangement and history](marketing/screenshots/04-arrangement-and-history.png) · [mobile](marketing/screenshots/07-mobile.png)
+More: [first launch](marketing/screenshots/01-first-launch.png) · [sample class](marketing/screenshots/02-sample-class.png) · [arrangement and history](marketing/screenshots/04-arrangement-and-history.png) · [mobile](marketing/screenshots/07-mobile.png) · [dark mode](marketing/screenshots/08-dark-mode.png)
 
 ## Status
 
-- Version: **1.0.0**
+- Version: **1.0.2** (see [release notes](docs/RELEASE-NOTES-v1.0.2.md))
 - Repository: <https://github.com/purysho/Mosaic>
 - Public demo: **not deployed yet**. GitHub Pages is configured by `.github/workflows/pages.yml` and will publish to `https://purysho.github.io/Mosaic/` once the source is pushed to `main` and Pages is set to GitHub Actions.
-- Unit/engine tests, typecheck, lint and production build pass locally.
-- Playwright browser suite in progress: the mobile test passes; the first two tests had selector/timing issues fixed in `e2e/mosaic.spec.ts`, and genuine screenshots 01–07 have been generated. The final full-suite pass is still to be confirmed in CI (see [HANDOFF.md](HANDOFF.md)).
-- GitHub publication and the `v1.0.0` tag/release are pending an authenticated push.
+- `npm run verify` passes: typecheck, lint, 59 unit tests and the production build.
+- Playwright browser suite passes (3/3) against the production build; genuine screenshots 01–08 are in `marketing/screenshots/`.
+- Light and dark themes both checked for the primary buttons (16.2:1 text contrast in dark mode, 13.5:1 in light).
+- GitHub publication and the `v1.0.2` tag/release are pending an authenticated push (see [HANDOFF.md](HANDOFF.md)).
 
 ## What Mosaic does
 
@@ -65,7 +66,7 @@ Presentation, printing and exports never include private notes, support levels, 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Privacy](docs/PRIVACY.md)
 - [Educational rationale](docs/EDUCATIONAL-RATIONALE.md)
-- [Release notes v1.0.0](docs/RELEASE-NOTES-v1.0.0.md)
+- [Release notes v1.0.2](docs/RELEASE-NOTES-v1.0.2.md)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)

@@ -8,7 +8,7 @@ import type {
 } from './types';
 import { newId, nowIso, randomSeed } from './id';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.2';
 export const MAX_STUDENTS_PER_CLASS = 150;
 export const MAX_NAME_LENGTH = 80;
 export const MAX_TEXT_LENGTH = 400;

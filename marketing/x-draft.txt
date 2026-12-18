@@ -1,1 +1,1 @@
-Mosaic v1.0.0 is here: a free, local-first classroom grouping tool. “Must” rules are never broken, “Prefer” rules are balanced where possible, and data stays on your device. Names-only presentation, CSV import, offline PWA. https://github.com/purysho/Mosaic
+Mosaic v1.0.2 is here: a free, local-first classroom grouping tool. “Must” rules are never broken, “Prefer” rules are balanced where possible, and data stays on your device. Names-only presentation, CSV import, offline PWA. https://github.com/purysho/Mosaic

@@ -34,7 +34,7 @@ Generation runs in a module worker when available. `runGeneration.ts` falls back
 State is written to IndexedDB (`mosaic-local` / `app` / `state`) with a `localStorage` fallback. The stored schema is version 2; older version 1 data is migrated on load. Backups are wrapped in an envelope:
 
 ```json
-{ "app": "Mosaic", "kind": "backup", "version": "1.0.0", "data": { } }
+{ "app": "Mosaic", "kind": "backup", "version": "1.0.2", "data": { } }
 ```
 
 Restoring checks the envelope, rejects unsupported future major versions, clamps or strips untrusted fields and then runs the imported data through the same migration used for stored state.

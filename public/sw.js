@@ -1,5 +1,5 @@
 /* Mosaic offline shell. No student data is sent anywhere; caches hold only app files. */
-const VERSION = 'mosaic-v1.0.0';
+const VERSION = 'mosaic-v1.0.2';
 const PRECACHE = './';
 const CORE = [
   './',

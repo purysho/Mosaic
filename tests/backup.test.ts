@@ -20,7 +20,7 @@ describe('versioned backup validation and restoration', () => {
     const envelope = JSON.parse(raw) as { app: string; kind: string; version: string; data: unknown };
     expect(envelope.app).toBe('Mosaic');
     expect(envelope.kind).toBe('backup');
-    expect(envelope.version).toBe('1.0.0');
+    expect(envelope.version).toBe('1.0.2');
     expect(envelope.data).toBeTruthy();
 
     const restored = parseBackup(raw);

@@ -921,7 +921,7 @@ function EmptyHome({ onCreate, onSample, t }: { onCreate: () => void; onSample: 
           </div>
           <p style={{ color: 'var(--muted)', fontSize: '.8rem', marginTop: 16 }}>{t('app.local')} {t('app.saved')}.</p>
         </div>
-        <div aria-hidden="true" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, padding: 20, background: 'var(--ink)', borderRadius: 26, transform: 'rotate(-1.5deg)', maxWidth: 360, justifySelf: 'center', width: '100%' }}>
+        <div aria-hidden="true" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, padding: 20, background: 'var(--solid)', borderRadius: 26, transform: 'rotate(-1.5deg)', maxWidth: 360, justifySelf: 'center', width: '100%' }}>
           {TILE_COLORS.map((color, index) => (
             <div key={color} style={{ background: color, borderRadius: 18, aspectRatio: '1', display: 'grid', placeItems: 'center', color: '#142d36', fontFamily: 'var(--serif)', fontWeight: 700, fontSize: '1.35rem', transform: `rotate(${index % 2 === 0 ? -2 : 2}deg)` }}>
               {['AO', 'BL', 'CM', 'DA'][index]}
