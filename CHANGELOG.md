@@ -19,7 +19,13 @@ All notable changes to Mosaic are recorded here. This project follows [Semantic 
 - Vitest unit suites, Playwright acceptance suite, CI and GitHub Pages workflows.
 - Documentation, marketing drafts and generated social preview artwork.
 
+### Fixed (before public release)
+
+- State is now saved immediately and in order, so a quick reload no longer loses the latest edit or language switch.
+- CSV export filenames are ASCII-safe (for example `Year 7 Cedar - groups.csv`), avoiding browsers that discard names containing non-ASCII characters.
+- Browser test selectors scoped to avoid ambiguous matches; mobile acceptance test passing and genuine screenshots captured.
+
 ### Known limitations
 
-- Browser acceptance tests and screenshots have not yet been executed and recorded.
-- GitHub publication, Pages deployment, tag and release are pending an authenticated push.
+- A complete passing Playwright run after the final fixes is still to be confirmed in CI.
+- GitHub tag and release are pending an authenticated push.

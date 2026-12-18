@@ -13,6 +13,7 @@ async function generate(page: Page): Promise<void> {
 }
 
 test('first launch, sample class, grouping, manual adjustment, history, localisation, presentation and persistence', async ({ page }) => {
+  const arrangement = page.locator('section[aria-labelledby="arrangement-heading"]');
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Every student\. A place to belong\./i })).toBeVisible();
   await expect(page.getByText('Local-first. No account, no cloud.').first()).toBeVisible();
@@ -40,11 +41,11 @@ test('first launch, sample class, grouping, manual adjustment, history, localisa
   await expect(page.locator('.toast')).toBeVisible();
   await expect.poll(async () => groupIndex(page.locator('li.member').filter({ hasText: 'Elif Yilmaz' }).first())).toBe(target);
 
-  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await arrangement.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect.poll(async () => groupIndex(page.locator('li.member').filter({ hasText: 'Elif Yilmaz' }).first())).toBe(before);
 
   // Save history, change the arrangement, then restore the saved version.
-  await page.getByRole('button', { name: 'Save to history' }).click();
+  await arrangement.getByRole('button', { name: 'Save to history' }).click();
   await expect(page.locator('.history-item')).toHaveCount(1);
   const currentElif = page.locator('li.member').filter({ hasText: 'Elif Yilmaz' }).first();
   await currentElif.locator('select').selectOption(String(target));
@@ -58,12 +59,13 @@ test('first launch, sample class, grouping, manual adjustment, history, localisa
 
   // Download CSV export.
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download CSV' }).click();
+  await arrangement.getByRole('button', { name: 'Download CSV' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/groups\.csv$/);
 
   // Presentation mode: names only, sequential reveal, discreet exit.
-  await page.getByRole('button', { name: 'Present', exact: true }).click();
+  // "Present" also names a roster filter, so target the Arrangement card's button.
+  await arrangement.getByRole('button', { name: 'Present', exact: true }).click();
   const presentation = page.getByRole('dialog', { name: 'Presentation mode' });
   await expect(presentation).toBeVisible();
   await page.keyboard.press('Space');
@@ -90,6 +92,7 @@ test('first launch, sample class, grouping, manual adjustment, history, localisa
 });
 
 test('create a class, import a pasted list, mark an absence, generate with a shortcut and search', async ({ page }) => {
+  const roster = page.locator('section[aria-labelledby="roster-heading"]');
   await page.goto('/');
   await page.getByRole('button', { name: 'New class' }).first().click();
   await expect(page.getByRole('dialog', { name: 'Create a class' })).toBeVisible();
@@ -97,7 +100,8 @@ test('create a class, import a pasted list, mark an absence, generate with a sho
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: '10B Physics', level: 1 })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Import list' }).click();
+  // The empty roster also offers an "Import list" button, so target the card header.
+  await roster.locator('.card-head').getByRole('button', { name: 'Import list' }).click();
   await page.getByRole('tab', { name: 'Paste names' }).click();
   await page.getByLabel('One student per line').fill(
     "Amara Okafor\nBen Liu\nChloe Martin\nDarius Ahmed\nElif Yilmaz\nFinn O'Connor",
@@ -108,31 +112,32 @@ test('create a class, import a pasted list, mark an absence, generate with a sho
 
   const groupInput = page.getByLabel('Groups', { exact: true });
   await groupInput.fill('2');
-  await expect(page.getByText('6 present → 2 groups of 3.')).toBeVisible();
+  await expect(page.locator('.preview-line')).toHaveText('6 present → 2 groups of 3.');
 
   // Mark one student absent: the plan now has five present students.
   await page.locator('.presence-toggle').first().click();
-  await expect(page.getByText('5 present of 6')).toBeVisible();
+  await expect(page.getByText('5 present of 6').first()).toBeVisible();
 
   // Search and filter the roster.
   await page.getByPlaceholder('Search by name or tag…').fill('Chloe');
   await expect(page.locator('li.student-row')).toHaveCount(1);
   await expect(page.locator('li.student-row')).toContainText('Chloe Martin');
   await page.getByPlaceholder('Search by name or tag…').fill('');
-  await page.getByRole('button', { name: 'Absent', exact: true }).click();
+  await roster.getByRole('button', { name: 'Absent', exact: true }).click();
   await expect(page.locator('li.student-row')).toHaveCount(1);
-  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await roster.getByRole('button', { name: 'All', exact: true }).click();
 
-  // Build groups using the keyboard shortcut.
+  // Build groups using the keyboard shortcut. This class has no mandatory rules,
+  // so the banner reports the roster/shape check instead of a mandatory-rule count.
   await page.keyboard.press('Alt+g');
-  await expect(page.getByText(/mandatory checks pass/i).first()).toBeVisible({ timeout: 8000 });
-  await expect(page.locator('article.group-card')).toHaveCount(2);
+  await expect(page.locator('article.group-card')).toHaveCount(2, { timeout: 8000 });
+  await expect(page.getByText('Roster and group shape check out').first()).toBeVisible();
   await expect(page.locator('.student-row.absent')).toHaveCount(1);
   await expect(page.locator('li.member').filter({ hasText: 'Amara Okafor' })).toHaveCount(0);
   await expect(page.locator('article.group-card li.member')).toHaveCount(5);
 
   // Full keyboard-only dialog interaction: focus, open, type, tab to submit and press Enter.
-  await page.getByRole('button', { name: 'Add student' }).first().focus();
+  await roster.locator('.card-head').getByRole('button', { name: 'Add student' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog', { name: 'Add a student' })).toBeVisible();
   await page.keyboard.type('Grace Mensah');

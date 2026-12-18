@@ -28,8 +28,8 @@ npm run preview
 ## Verification status
 
 - Typecheck, lint, 59 unit tests and the production build pass locally.
-- The hosted working preview confirmed sample-class loading, group generation with all mandatory checks passing, and names-only presentation.
-- Playwright browser acceptance tests and generated screenshots have **not** yet been recorded; see `HANDOFF.md`.
+- The hosted working preview confirmed sample-class loading, group generation with all mandatory checks passing, names-only presentation, and language persistence across a reload.
+- Playwright: the mobile test passes and genuine screenshots 01–07 were captured. Fixes made in response to the first browser runs include immediate ordered saving, ASCII-safe CSV filenames, and scoped test selectors. A complete passing run after those fixes is still to be confirmed in CI; see `HANDOFF.md`.
 - No formal WCAG conformance audit has been carried out. Accessibility was designed for WCAG 2.2 AA targets (keyboard alternatives, focus management, non-colour indicators, reduced motion) but is not certified.
 
 ## Licence

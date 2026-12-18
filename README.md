@@ -7,13 +7,24 @@ Mosaic builds thoughtful classroom groups from plain rosters, mandatory rules, p
 
 ![Mosaic social preview](marketing/social-preview.png)
 
+## Screenshots
+
+Genuine captures from the Playwright suite, using the fictional sample class.
+
+| Generated groups | Names-only presentation | 中文 interface |
+| --- | --- | --- |
+| ![Generated groups](marketing/screenshots/03-generated-groups.png) | ![Presentation mode](marketing/screenshots/05-presentation.png) | ![Simplified Chinese interface](marketing/screenshots/06-simplified-chinese.png) |
+
+More: [first launch](marketing/screenshots/01-first-launch.png) · [sample class](marketing/screenshots/02-sample-class.png) · [arrangement and history](marketing/screenshots/04-arrangement-and-history.png) · [mobile](marketing/screenshots/07-mobile.png)
+
 ## Status
 
 - Version: **1.0.0**
 - Repository: <https://github.com/purysho/Mosaic>
 - Public demo: **not deployed yet**. GitHub Pages is configured by `.github/workflows/pages.yml` and will publish to `https://purysho.github.io/Mosaic/` once the source is pushed to `main` and Pages is set to GitHub Actions.
 - Unit/engine tests, typecheck, lint and production build pass locally.
-- Browser acceptance tests, generated screenshots and GitHub publication are **not yet verified** (see [HANDOFF.md](HANDOFF.md)).
+- Playwright browser suite in progress: the mobile test passes; the first two tests had selector/timing issues fixed in `e2e/mosaic.spec.ts`, and genuine screenshots 01–07 have been generated. The final full-suite pass is still to be confirmed in CI (see [HANDOFF.md](HANDOFF.md)).
+- GitHub publication and the `v1.0.0` tag/release are pending an authenticated push.
 
 ## What Mosaic does
 

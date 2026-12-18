@@ -85,6 +85,12 @@ type DialogState =
 type RosterFilter = 'all' | 'present' | 'absent';
 const TILE_COLORS = ['#70C9BB', '#E5B875', '#A6B3DE', '#D88E91'];
 
+function safeFileStem(name: string): string {
+  const ascii = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  const cleaned = ascii.replace(/[^A-Za-z0-9._-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).replace(/[. ]+$/g, '');
+  return cleaned || 'class';
+}
+
 function classInitial(name: string): string {
   return name.trim().charAt(0).toUpperCase() || 'M';
 }
@@ -106,6 +112,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<RosterFilter>('all');
   const toastTimer = useRef<number | undefined>(undefined);
+  const saveQueue = useRef<Promise<void>>(Promise.resolve());
 
   const locale: Locale = state?.settings.locale ?? 'en-GB';
   const t = useCallback<Translator>((key, params) => translate(locale, key, params), [locale]);
@@ -130,13 +137,14 @@ export default function App() {
 
   useEffect(() => {
     if (!state) return;
+    let active = true;
     setSaveStatus('pending');
-    const timer = window.setTimeout(() => {
-      saveState(state)
-        .then(() => setSaveStatus('saved'))
-        .catch(() => setSaveStatus('error'));
-    }, 300);
-    return () => window.clearTimeout(timer);
+    // Save every change straight away, in order, so a quick reload never loses the latest edit.
+    saveQueue.current = saveQueue.current
+      .then(() => saveState(state))
+      .then(() => { if (active) setSaveStatus('saved'); })
+      .catch(() => { if (active) setSaveStatus('error'); });
+    return () => { active = false; };
   }, [state]);
 
   useEffect(() => {
@@ -590,7 +598,7 @@ export default function App() {
     const csv = groupsToCsv(selected.arrangement.groups, selected.students, (index, name) =>
       name.trim() || t('arrangement.group', { number: index + 1 }),
     );
-    downloadText(`${selected.name} — groups.csv`, csv, 'text/csv');
+    downloadText(`${safeFileStem(selected.name)} - groups.csv`, csv, 'text/csv');
   };
 
   const exportBackup = (): void => {

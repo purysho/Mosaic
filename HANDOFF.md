@@ -22,12 +22,22 @@ Last updated: 2026-12-18
 - Building groups completes and reports “All 2 mandatory checks pass” with 6 groups of 4.
 - Presentation mode opens, reveals names only, hides private notes/levels/tags, and exits with Escape.
 
+## Browser acceptance progress
+
+- Playwright was run against the production preview in the Linux job (Chromium installed there).
+- `mobile viewport stays usable without horizontal overflow` passes.
+- First runs of the first two tests exposed ambiguous selectors and two real issues, all now fixed:
+  - **Persistence race:** state was saved after a 300 ms delay, so an immediate reload could lose the newest change (for example a language switch). Saves are now immediate and ordered (`src/App.tsx`). Verified in the hosted preview: switch to Chinese → reload → still Chinese.
+  - **CSV download filename:** Chromium discarded a filename containing an em dash and offered `download` instead. Export filenames are now ASCII-safe, e.g. `Year 7 Cedar - groups.csv` (`safeFileStem` in `src/App.tsx`).
+  - Selectors scoped to the Roster/Arrangement cards in `e2e/mosaic.spec.ts`; the no-mandatory-rules banner is now asserted as “Roster and group shape check out”.
+- Genuine screenshots 01–07 were captured into `marketing/screenshots/` during these runs (fictional sample data only).
+- **Not yet confirmed:** a complete passing run of all three tests after the final edits. The Linux job service failed twice before that run could finish. Push to GitHub and check the CI browser job for the authoritative result.
+
 ## Not yet verified
 
-- Playwright browser suite (`npm run test:e2e`) has not been run; Chromium was not installed in the Linux job environment.
-- Screenshots in `marketing/screenshots/` have not been generated (only `.gitkeep` exists).
-- Manual move/swap, saved history restore, export downloads, language persistence across reload, and mobile viewport overflow checks are covered by the E2E suite but not yet observed passing.
-- No git repository, commits, tag or GitHub Release exist yet.
+- Full Playwright pass after the final fixes (see above).
+- `npm run verify` after the final `src/App.tsx` edits (typecheck/lint/tests/build passed immediately before those edits; preview and the focused browser checks ran after them).
+- GitHub tag and Release have not been created.
 
 ## Repository state (checked 2026-12-18)
 
