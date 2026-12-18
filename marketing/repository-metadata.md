@@ -5,7 +5,7 @@
 **Description:**
 Free, local-first classroom grouping studio. “Must” rules are never broken, “Prefer” rules are balanced where possible. Private by design, installable PWA.
 
-**Website:** leave blank until GitHub Pages is live, then set `https://purysho.github.io/Mosaic/`.
+**Website:** `https://purysho.github.io/Mosaic/` (live).
 
 **Topics:**
 classroom, grouping, education, teacher-tools, local-first, privacy, pwa, offline, react, typescript, vite, indexeddb
@@ -16,9 +16,9 @@ classroom, grouping, education, teacher-tools, local-first, privacy, pwa, offlin
 
 ## Post-publish checklist
 
-- [ ] Push `main` and confirm CI passes
-- [ ] Set Pages source to GitHub Actions and confirm the deployment
-- [ ] Verify the live URL, then add it to the About website field and README
-- [ ] Upload the social preview image
+- [x] Push `main` and confirm CI passes
+- [x] Set Pages source to GitHub Actions and run the Deploy GitHub Pages workflow (live at <https://purysho.github.io/Mosaic/>)
+- [ ] Open the repo **About** panel (gear icon) and paste: Description from above, Website `https://purysho.github.io/Mosaic/`, and the Topics list. This gives a direct link to the live app on the repo home page.
+- [ ] Upload the social preview image (Settings → General → Social preview)
 - [ ] Tag and publish `v1.0.2`
 - [ ] Post LinkedIn and X drafts manually (never scheduled by the repo)

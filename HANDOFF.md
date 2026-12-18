@@ -15,6 +15,15 @@ Last updated: 2026-12-18
 - E2E acceptance suite in `e2e/mosaic.spec.ts`, config in `playwright.config.ts`.
 - CI workflow (`.github/workflows/ci.yml`) and Pages workflow (`.github/workflows/pages.yml`).
 
+## Desktop installers (in the workspace; not yet pushed)
+
+- `electron/main.cjs` — Electron 45 shell serving `dist/` from the private `mosaic://app/` protocol (context isolation, sandbox, no Node integration, single instance, all permission requests denied, external links open in the system browser). `--smoke` mode waits for `.layout`, prints `MOSAIC_DESKTOP_SMOKE {json}` and exits non-zero if the layout never renders.
+- `electron-builder.yml` + `scripts/after-pack.cjs` — targets: Windows NSIS one-click x64 (`Mosaic-Windows-Setup.exe`), macOS universal DMG (`Mosaic-macOS.dmg`, ad-hoc signed when no Apple certificate is set), Linux x64 AppImage + deb (`Mosaic-Linux.AppImage`, `Mosaic-Linux.deb`).
+- `.github/workflows/release.yml` — tag `v*` (checked against `package.json` version) builds all three on GitHub runners and publishes a GitHub Release with the installers; `workflow_dispatch` builds artifacts only.
+- Welcome page download box (`download.*` keys in `src/i18n.ts`, `DESKTOP_DOWNLOADS` in `src/App.tsx`) links to `https://github.com/purysho/Mosaic/releases/latest/download/<file>`; hidden when `location.protocol === 'mosaic:'`. Service worker registration is skipped in the desktop app.
+- Verified: `npm run verify` passes (59/59 tests), Playwright 3/3 passes with download-link assertions, the hosted preview shows the box with no overflow and no errors. The Electron shell was seen loading the app over `mosaic:` in headless Linux (first smoke run sampled the page before first paint); the wait-for-layout smoke check has not yet been re-run. No installer has been built yet — Windows/macOS builds need the GitHub Actions matrix, and the Linux `electron-builder` package build was not completed locally.
+- Download buttons 404 until the first tagged Release exists. After pushing the workspace: `git tag v1.0.2 && git push origin v1.0.2`, then check `https://api.github.com/repos/purysho/Mosaic/releases/latest` and the three `releases/latest/download/...` URLs.
+
 ## Verified in the hosted preview
 
 - Welcome screen loads with no console or page errors.
@@ -49,12 +58,35 @@ Last updated: 2026-12-18
 ## Not yet verified
 
 - GitHub tag `v1.0.2` and Release have not been created (no push credentials in this workspace).
-- The live GitHub Pages build of v1.0.2 has not been checked from here; confirm the Pages workflow completed after pushing.
+- GitHub repository metadata: `description` and `homepage` are still empty. Setting **About → Website** to `https://purysho.github.io/Mosaic/` adds a direct one-click link on the repo home page (GitHub's own **Deployments → github-pages** entry always links to the environment page `github.com/purysho/Mosaic/deployments/github-pages` and cannot be redirected by the workflow; its **View deployment** button already uses the deployment's `environment_url`, which GitHub records as `https://purysho.github.io/Mosaic/`).
+- The `index.html` delayed-reload fallback (see below) is in the workspace; confirm it is pushed to `main` and live.
 
 ## Repository state
 
 - The repository owner created `https://github.com/purysho/Mosaic` (public, default branch `main`), pushed the source and reports the app working. Check GitHub for the current CI and Pages state.
 - This workspace has no GitHub credentials (no token, `gh` CLI or askpass), so it cannot push or enable Pages. An authenticated push probe was refused.
+
+## Pages deployment: resolved (2026-12-18)
+
+What happened, in order:
+
+1. Pages was briefly still on **Deploy from a branch**, so the URL served the raw source `index.html` (pointing at `/src/main.tsx`, which 404s) — a blank page, and the `github-pages` environment showed inactive because no workflow had deployed.
+2. After switching to **GitHub Actions**, the first deploy at 06:50:18 UTC was overwritten by a leftover legacy branch build at 06:50:25 UTC (`pages build and deployment`, event `dynamic`).
+3. Re-running **Deploy GitHub Pages** (`workflow_dispatch`) at 07:02:49 UTC finished green at 07:03:36 UTC. The live URL now serves the built app: `assets/index-*.js`, CSS, `manifest.webmanifest`, `sw.js` and icons all return 200.
+
+Verified against the live site in headless Chromium (2026-12-18):
+
+- App renders, footer shows `Mosaic v1.0.2`, sample class groups build (6 groups).
+- Service worker registers and activates with scope `https://purysho.github.io/Mosaic/`; a reload with the worker active still renders correctly.
+- No console or page errors (apart from the harmless `frame-ancestors` meta notice).
+
+If the page looks blank on a device that visited the earlier broken deployment, its browser is still holding the old HTML (`cache-control: max-age=600`). A hard refresh (Ctrl/Cmd+Shift+R) fixes it; the new fallback message below also tells visitors to reload instead of showing a blank page.
+
+## Resilience fix after the blank-page report
+
+- `index.html` now contains a delayed fallback inside `#root` (hidden for 2.5 s, then fades in, instantly for reduced-motion users). If the app script fails to load — for example a stale cached page pointing at an old asset — visitors see “Mosaic is taking longer than expected to load” with a **Reload Mosaic** link instead of a blank screen. React replaces it on normal loads.
+- Checked: normal load removes the fallback (0 in DOM); with `assets/*.js` forced to 404 the fallback becomes visible with the reload link. `npm run verify` and Playwright 3/3 still pass.
+- This change is in the workspace and needs one more push to reach the live site; the live site already works without it.
 
 ## Next steps for the repository owner
 

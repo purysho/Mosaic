@@ -12,7 +12,8 @@ ReactDOM.createRoot(root).render(
   </React.StrictMode>,
 );
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+// The offline shell is for the web/PWA build; the desktop app loads from its own private protocol.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.location.protocol !== 'mosaic:') {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {
       // The app stays fully usable if offline shell registration is unavailable.

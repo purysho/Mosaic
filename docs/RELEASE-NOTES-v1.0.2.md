@@ -10,6 +10,7 @@ Mosaic is a free, local-first classroom grouping studio. It builds classroom gro
 - **Saves are immediate and ordered** — a quick reload no longer loses the newest change, such as a language switch.
 - **ASCII-safe CSV filenames** — exports are named like `Year 7 Cedar - groups.csv`, so browsers no longer fall back to a generic `download` name.
 - **Browser test reliability** — selectors are scoped to the Roster and Arrangement cards, and the no-mandatory-rules banner is asserted correctly.
+- **No more blank page on a stale cache** — if the app script cannot load (for example an older cached page after an update), Mosaic now shows a short message with a **Reload Mosaic** link after 2.5 seconds instead of an empty screen.
 
 ## Highlights
 
@@ -24,7 +25,7 @@ Mosaic is a free, local-first classroom grouping studio. It builds classroom gro
 
 ## Getting it
 
-Once GitHub Pages is live, open <https://purysho.github.io/Mosaic/> and use your browser’s install option. To run locally:
+Open <https://purysho.github.io/Mosaic/> and use your browser’s install option. To run locally:
 
 ```bash
 npm ci

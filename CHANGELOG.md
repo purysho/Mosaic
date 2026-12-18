@@ -4,6 +4,12 @@ All notable changes to Mosaic are recorded here. This project follows [Semantic 
 
 ## [1.0.2] — 2026-12-18
 
+### Added
+
+- **Desktop downloads** — the welcome page now offers one-click installers for Windows, macOS and Linux (plus an “All downloads” link), with English and Simplified Chinese labels. They are hidden inside the desktop app itself.
+- **Electron desktop shell** (`electron/main.cjs`) — serves the built app from a private `mosaic://app/` protocol, with context isolation, sandbox, no Node access for the page, denied device permissions and external links opened in the system browser.
+- **Release workflow** (`.github/workflows/release.yml`) — pushes of tags `v*` (or a manual run) build `Mosaic-Windows-Setup.exe`, `Mosaic-macOS.dmg` and `Mosaic-Linux.AppImage` / `.deb` on GitHub’s runners; tags publish them to a GitHub Release. Manual runs build artifacts only.
+
 ### Fixed
 
 - Primary buttons (including **New class**), the “Build again” panel, status toasts and the home mosaic frame now stay dark with light text in dark mode. Before, dark mode turned their backgrounds light while the text stayed light, making them unreadable. New `--solid` / `--on-solid` tokens in `src/styles.css`.
@@ -11,6 +17,7 @@ All notable changes to Mosaic are recorded here. This project follows [Semantic 
 - CSV export filenames are ASCII-safe (for example `Year 7 Cedar - groups.csv`), avoiding browsers that discard names containing non-ASCII characters.
 - Playwright selectors scoped to the Roster and Arrangement cards; the no-mandatory-rules banner is asserted correctly.
 - Service-worker cache name bumped to `mosaic-v1.0.2`.
+- `index.html` shows a delayed “Mosaic is taking longer than expected to load” message with a **Reload Mosaic** link if the app script fails to load (for example a stale cached page after an update), instead of a blank screen.
 
 ### Compatibility
 

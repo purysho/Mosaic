@@ -84,6 +84,13 @@ type DialogState =
 
 type RosterFilter = 'all' | 'present' | 'absent';
 const TILE_COLORS = ['#70C9BB', '#E5B875', '#A6B3DE', '#D88E91'];
+const IS_DESKTOP_APP = typeof window !== 'undefined' && window.location.protocol === 'mosaic:';
+const RELEASES_URL = 'https://github.com/purysho/Mosaic/releases/latest';
+const DESKTOP_DOWNLOADS = [
+  { id: 'windows', file: 'Mosaic-Windows-Setup.exe', labelKey: 'download.windows' },
+  { id: 'macos', file: 'Mosaic-macOS.dmg', labelKey: 'download.macos' },
+  { id: 'linux', file: 'Mosaic-Linux.AppImage', labelKey: 'download.linux' },
+] as const;
 
 function safeFileStem(name: string): string {
   const ascii = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
@@ -919,6 +926,26 @@ function EmptyHome({ onCreate, onSample, t }: { onCreate: () => void; onSample: 
             <button type="button" className="btn primary" onClick={onCreate}><IconPlus size={17} />{t('nav.newClass')}</button>
             <button type="button" className="btn accent" onClick={onSample}><IconSpark size={17} />{t('classes.emptySample')}</button>
           </div>
+          {!IS_DESKTOP_APP && (
+            <div className="download-box">
+              <span className="download-title"><IconDownload size={14} />{t('download.title')}</span>
+              <div className="download-buttons">
+                {DESKTOP_DOWNLOADS.map((item) => (
+                  <a
+                    key={item.id}
+                    className="btn small"
+                    href={`${RELEASES_URL}/download/${item.file}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <IconDownload size={14} />{t(item.labelKey)}
+                  </a>
+                ))}
+                <a className="download-all" href={RELEASES_URL} target="_blank" rel="noreferrer">{t('download.all')}</a>
+              </div>
+              <p className="download-hint">{t('download.hint')}</p>
+            </div>
+          )}
           <p style={{ color: 'var(--muted)', fontSize: '.8rem', marginTop: 16 }}>{t('app.local')} {t('app.saved')}.</p>
         </div>
         <div aria-hidden="true" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, padding: 20, background: 'var(--solid)', borderRadius: 26, transform: 'rotate(-1.5deg)', maxWidth: 360, justifySelf: 'center', width: '100%' }}>

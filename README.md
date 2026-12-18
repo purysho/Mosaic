@@ -3,6 +3,8 @@
 **Every student. A place to belong.**  
 A free, local-first classroom grouping studio by [Oliver Mclennan / Purysho](https://github.com/purysho).
 
+### ▶ [Open Mosaic — live demo](https://purysho.github.io/Mosaic/)
+
 Mosaic builds thoughtful classroom groups from plain rosters, mandatory rules, preferences and teacher judgement. It runs entirely in the browser: no account, no cloud database, no analytics and no external runtime assets.
 
 ![Mosaic social preview](marketing/social-preview.png)
@@ -21,11 +23,11 @@ More: [first launch](marketing/screenshots/01-first-launch.png) · [sample class
 
 - Version: **1.0.2** (see [release notes](docs/RELEASE-NOTES-v1.0.2.md))
 - Repository: <https://github.com/purysho/Mosaic>
-- Public demo: **not deployed yet**. GitHub Pages is configured by `.github/workflows/pages.yml` and will publish to `https://purysho.github.io/Mosaic/` once the source is pushed to `main` and Pages is set to GitHub Actions.
+- Public demo: **live** at <https://purysho.github.io/Mosaic/>, deployed by `.github/workflows/pages.yml` (GitHub Actions → Pages). If the page is blank after an update, hard-refresh once (Ctrl/Cmd+Shift+R): an earlier cached copy can briefly outlive a new deployment.
 - `npm run verify` passes: typecheck, lint, 59 unit tests and the production build.
 - Playwright browser suite passes (3/3) against the production build; genuine screenshots 01–08 are in `marketing/screenshots/`.
 - Light and dark themes both checked for the primary buttons (16.2:1 text contrast in dark mode, 13.5:1 in light).
-- GitHub publication and the `v1.0.2` tag/release are pending an authenticated push (see [HANDOFF.md](HANDOFF.md)).
+- The `v1.0.2` tag and GitHub Release have not been created yet (see [HANDOFF.md](HANDOFF.md)).
 
 ## What Mosaic does
 
@@ -54,6 +56,16 @@ Requirements: Node.js 20+ (CI uses Node 22) and npm.
 ## Install as an app
 
 Mosaic is an installable Progressive Web App. After it is served (locally with `npm run preview`, or from GitHub Pages once deployed), use your browser’s **Install app** / **Add to Home Screen** option. The service worker caches only the app shell; data remains in your browser.
+
+### Desktop installers (Windows, macOS, Linux)
+
+The welcome screen has one-click **Windows**, **macOS** and **Linux** download buttons. They point to the latest GitHub Release (`releases/latest/download/…`), which is built by `.github/workflows/release.yml` when a version tag such as `v1.0.2` is pushed (or run manually). The installers are the same local-first app in an Electron shell; it loads files from a private `mosaic://app/` protocol and makes no network requests.
+
+- **Windows** — `Mosaic-Windows-Setup.exe` (one-click NSIS installer, per-user, creates desktop and Start menu shortcuts). Not code-signed yet, so SmartScreen may show “Windows protected your PC” → **More info → Run anyway**.
+- **macOS** — `Mosaic-macOS.dmg` (universal, ad-hoc signed when no Apple certificate is set). First launch: right-click the app → **Open**.
+- **Linux** — `Mosaic-Linux.AppImage` (make executable: `chmod +x Mosaic-Linux.AppImage`) and `Mosaic-Linux.deb`.
+
+The download buttons only resolve once the first tagged Release has been published; until then they lead to a “Not Found” page on GitHub. To build locally: `npm run desktop` runs the shell, `npm run desktop:build` packages for the current OS.
 
 ## Data and privacy
 

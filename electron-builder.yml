@@ -1,0 +1,49 @@
+appId: com.purysho.mosaic
+productName: Mosaic
+copyright: Copyright © 2026 Oliver Mclennan (Purysho)
+directories:
+  output: release
+  buildResources: build
+afterPack: scripts/after-pack.cjs
+files:
+  - dist/**/*
+  - electron/**/*
+  - public/icons/icon-512.png
+  - package.json
+asar: true
+electronLanguages:
+  - en-GB
+  - zh-CN
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: public/icons/icon-512.png
+  artifactName: Mosaic-Windows-Setup.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Mosaic
+  uninstallDisplayName: Mosaic
+mac:
+  target:
+    - target: dmg
+      arch: [universal]
+  icon: public/icons/icon-512.png
+  category: public.app-category.education
+  artifactName: Mosaic-macOS.${ext}
+dmg:
+  title: Mosaic
+  artifactName: Mosaic-macOS.${ext}
+linux:
+  target:
+    - target:
+        - AppImage
+        - deb
+      arch: [x64]
+  icon: public/icons/icon-512.png
+  category: Education
+  synopsis: Local-first classroom grouping studio
+  artifactName: Mosaic-Linux.${ext}

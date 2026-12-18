@@ -29,4 +29,14 @@ export default tseslint.config(
       globals: { ...globals.serviceworker, ...globals.node },
     },
   },
+  {
+    files: ['electron/**/*.cjs', 'scripts/**/*.cjs'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: { ...globals.node },
+    },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
 );

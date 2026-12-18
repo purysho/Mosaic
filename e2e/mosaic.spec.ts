@@ -17,6 +17,11 @@ test('first launch, sample class, grouping, manual adjustment, history, localisa
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Every student\. A place to belong\./i })).toBeVisible();
   await expect(page.getByText('Local-first. No account, no cloud.').first()).toBeVisible();
+  for (const file of ['Mosaic-Windows-Setup.exe', 'Mosaic-macOS.dmg', 'Mosaic-Linux.AppImage']) {
+    await expect(
+      page.locator(`a[href="https://github.com/purysho/Mosaic/releases/latest/download/${file}"]`),
+    ).toBeVisible();
+  }
   await page.screenshot({ path: 'marketing/screenshots/01-first-launch.png', fullPage: false });
 
   await openSample(page);
