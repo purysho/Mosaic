@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 160" role="img" aria-label="Mosaic by Purysho">
+  <rect x="4" y="12" width="136" height="136" rx="34" fill="#142D36"/>
+  <rect x="18" y="26" width="52" height="52" rx="15" fill="#70C9BB"/>
+  <rect x="74" y="26" width="52" height="52" rx="15" fill="#E5B875"/>
+  <rect x="18" y="82" width="52" height="52" rx="15" fill="#A6B3DE"/>
+  <rect x="74" y="82" width="52" height="52" rx="15" fill="#D88E91"/>
+  <g fill="#142D36">
+    <circle cx="44" cy="48" r="8"/><path d="M29 70V63c0-8 6-12 15-12s15 4 15 12v7z"/>
+    <circle cx="100" cy="48" r="8"/><path d="M85 70V63c0-8 6-12 15-12s15 4 15 12v7z"/>
+    <circle cx="44" cy="104" r="8"/><path d="M29 126v-7c0-8 6-12 15-12s15 4 15 12v7z"/>
+    <circle cx="100" cy="104" r="8"/><path d="M85 126v-7c0-8 6-12 15-12s15 4 15 12v7z"/>
+  </g>
+  <text x="176" y="99" font-family="Iowan Old Style, Palatino Linotype, Georgia, serif" font-size="82" font-weight="700" letter-spacing="-2" fill="#142D36">Mosaic</text>
+  <text x="181" y="134" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20" font-weight="600" letter-spacing="3" fill="#3E7378">BY PURYSHO</text>
+</svg>

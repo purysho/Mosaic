@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Mosaic</title>
+  <desc id="desc">Four rounded mosaic tiles, each holding a simple student figure, in teal, amber, indigo and coral.</desc>
+  <defs>
+    <clipPath id="t1"><rect x="40" y="40" width="200" height="200" rx="42"/></clipPath>
+    <clipPath id="t2"><rect x="272" y="40" width="200" height="200" rx="42"/></clipPath>
+    <clipPath id="t3"><rect x="40" y="272" width="200" height="200" rx="42"/></clipPath>
+    <clipPath id="t4"><rect x="272" y="272" width="200" height="200" rx="42"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#142D36"/>
+  <g clip-path="url(#t1)">
+    <rect x="40" y="40" width="200" height="200" fill="#70C9BB"/>
+    <circle cx="140" cy="116" r="30" fill="#142D36"/>
+    <path d="M82 240v-46c0-30 26-48 58-48s58 18 58 48v46z" fill="#142D36"/>
+  </g>
+  <g clip-path="url(#t2)">
+    <rect x="272" y="40" width="200" height="200" fill="#E5B875"/>
+    <circle cx="372" cy="116" r="30" fill="#142D36"/>
+    <path d="M314 240v-46c0-30 26-48 58-48s58 18 58 48v46z" fill="#142D36"/>
+  </g>
+  <g clip-path="url(#t3)">
+    <rect x="40" y="272" width="200" height="200" fill="#A6B3DE"/>
+    <circle cx="140" cy="348" r="30" fill="#142D36"/>
+    <path d="M82 472v-46c0-30 26-48 58-48s58 18 58 48v46z" fill="#142D36"/>
+  </g>
+  <g clip-path="url(#t4)">
+    <rect x="272" y="272" width="200" height="200" fill="#D88E91"/>
+    <circle cx="372" cy="348" r="30" fill="#142D36"/>
+    <path d="M314 472v-46c0-30 26-48 58-48s58 18 58 48v46z" fill="#142D36"/>
+  </g>
+</svg>
