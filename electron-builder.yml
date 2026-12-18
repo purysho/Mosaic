@@ -39,9 +39,9 @@ dmg:
   artifactName: Mosaic-macOS.${ext}
 linux:
   target:
-    - target:
-        - AppImage
-        - deb
+    - target: AppImage
+      arch: [x64]
+    - target: deb
       arch: [x64]
   icon: public/icons/icon-512.png
   category: Education
