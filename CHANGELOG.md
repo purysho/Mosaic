@@ -8,7 +8,7 @@ All notable changes to Mosaic are recorded here. This project follows [Semantic 
 
 - **Desktop downloads** — the welcome page now offers one-click installers for Windows, macOS and Linux (plus an “All downloads” link), with English and Simplified Chinese labels. They are hidden inside the desktop app itself.
 - **Electron desktop shell** (`electron/main.cjs`) — serves the built app from a private `mosaic://app/` protocol, with context isolation, sandbox, no Node access for the page, denied device permissions and external links opened in the system browser.
-- **Release workflow** (`.github/workflows/release.yml`) — pushes of tags `v*` (or a manual run) build `Mosaic-Windows-Setup.exe`, `Mosaic-macOS.dmg` and `Mosaic-Linux.AppImage` / `.deb` on GitHub’s runners; tags publish them to a GitHub Release. Manual runs build artifacts only.
+- **Release workflow** (`.github/workflows/release.yml`) — pushes of tags `v*` (or a manual run) build `Mosaic-Windows-Setup.exe`, `Mosaic-macOS.dmg` and `Mosaic-Linux.AppImage` on GitHub’s runners; tags publish them to a GitHub Release. Manual runs build artifacts only.
 
 ### Fixed
 

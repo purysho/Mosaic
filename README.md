@@ -63,7 +63,7 @@ The welcome screen has one-click **Windows**, **macOS** and **Linux** download b
 
 - **Windows** — `Mosaic-Windows-Setup.exe` (one-click NSIS installer, per-user, creates desktop and Start menu shortcuts). Not code-signed yet, so SmartScreen may show “Windows protected your PC” → **More info → Run anyway**.
 - **macOS** — `Mosaic-macOS.dmg` (universal, ad-hoc signed when no Apple certificate is set). First launch: right-click the app → **Open**.
-- **Linux** — `Mosaic-Linux.AppImage` (make executable: `chmod +x Mosaic-Linux.AppImage`) and `Mosaic-Linux.deb`.
+- **Linux** — `Mosaic-Linux.AppImage` (make executable once: `chmod +x Mosaic-Linux.AppImage`, then double-click or run it).
 
 The download buttons only resolve once the first tagged Release has been published; until then they lead to a “Not Found” page on GitHub. To build locally: `npm run desktop` runs the shell, `npm run desktop:build` packages for the current OS.
 

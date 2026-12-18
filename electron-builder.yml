@@ -41,8 +41,6 @@ linux:
   target:
     - target: AppImage
       arch: [x64]
-    - target: deb
-      arch: [x64]
   icon: public/icons/icon-512.png
   category: Education
   synopsis: Local-first classroom grouping studio
