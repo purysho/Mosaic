@@ -52,11 +52,13 @@ import {
 } from './components/Dialogs';
 import Presentation from './components/Presentation';
 import {
+  IconApple,
   IconCheck,
   IconCopy,
   IconDownload,
   IconEdit,
   IconGlobe,
+  IconLinux,
   IconLock,
   IconPlay,
   IconPlus,
@@ -70,6 +72,7 @@ import {
   IconUnlock,
   IconUpload,
   IconUsers,
+  IconWindows,
   IconX,
 } from './components/Icons';
 
@@ -87,9 +90,9 @@ const TILE_COLORS = ['#70C9BB', '#E5B875', '#A6B3DE', '#D88E91'];
 const IS_DESKTOP_APP = typeof window !== 'undefined' && window.location.protocol === 'mosaic:';
 const RELEASES_URL = 'https://github.com/purysho/Mosaic/releases/latest';
 const DESKTOP_DOWNLOADS = [
-  { id: 'windows', file: 'Mosaic-Windows-Setup.exe', labelKey: 'download.windows' },
-  { id: 'macos', file: 'Mosaic-macOS.dmg', labelKey: 'download.macos' },
-  { id: 'linux', file: 'Mosaic-Linux.AppImage', labelKey: 'download.linux' },
+  { id: 'windows', file: 'Mosaic-Windows-Setup.exe', labelKey: 'download.windows', subKey: 'download.windowsSub', Icon: IconWindows },
+  { id: 'macos', file: 'Mosaic-macOS.dmg', labelKey: 'download.macos', subKey: 'download.macosSub', Icon: IconApple },
+  { id: 'linux', file: 'Mosaic-Linux.AppImage', labelKey: 'download.linux', subKey: 'download.linuxSub', Icon: IconLinux },
 ] as const;
 
 function safeFileStem(name: string): string {
@@ -933,16 +936,20 @@ function EmptyHome({ onCreate, onSample, t }: { onCreate: () => void; onSample: 
                 {DESKTOP_DOWNLOADS.map((item) => (
                   <a
                     key={item.id}
-                    className="btn small"
+                    className={`dl-btn dl-${item.id}`}
                     href={`${RELEASES_URL}/download/${item.file}`}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <IconDownload size={14} />{t(item.labelKey)}
+                    <item.Icon size={20} />
+                    <span className="dl-text">
+                      <span className="dl-name">{t(item.labelKey)}</span>
+                      <span className="dl-sub">{t(item.subKey)}</span>
+                    </span>
                   </a>
                 ))}
-                <a className="download-all" href={RELEASES_URL} target="_blank" rel="noreferrer">{t('download.all')}</a>
               </div>
+              <a className="download-all" href={RELEASES_URL} target="_blank" rel="noreferrer">{t('download.all')}</a>
               <p className="download-hint">{t('download.hint')}</p>
             </div>
           )}

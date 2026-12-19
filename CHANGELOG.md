@@ -7,6 +7,8 @@ All notable changes to Mosaic are recorded here. This project follows [Semantic 
 ### Added
 
 - **Desktop downloads** — the welcome page now offers one-click installers for Windows, macOS and Linux (plus an “All downloads” link), with English and Simplified Chinese labels. They are hidden inside the desktop app itself.
+- Download buttons on the welcome page are platform-coloured badges with the Windows, Apple and Linux marks (blue, charcoal and yellow, matching the README badges), showing the file type under each name; they sit in one row on desktop and stack on phones. All colour pairs measure at least 5.6:1 contrast.
+- The README opens with a **Download** section of shields.io badge buttons (Windows x64, macOS Universal, Linux AppImage).
 - **Electron desktop shell** (`electron/main.cjs`) — serves the built app from a private `mosaic://app/` protocol, with context isolation, sandbox, no Node access for the page, denied device permissions and external links opened in the system browser.
 - **Release workflow** (`.github/workflows/release.yml`) — pushes of tags `v*` (or a manual run) build `Mosaic-Windows-Setup.exe`, `Mosaic-macOS.dmg` and `Mosaic-Linux.AppImage` on GitHub’s runners; tags publish them to a GitHub Release. Manual runs build artifacts only.
 
