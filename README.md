@@ -5,7 +5,13 @@ A free, local-first classroom grouping studio by [Oliver Mclennan / Purysho](htt
 
 ### ▶ [Open Mosaic — live demo](https://purysho.github.io/Mosaic/)
 
-**One-click desktop install:** [Windows](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-Windows-Setup.exe) · [macOS](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-macOS.dmg) · [Linux](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-Linux.AppImage) · [All downloads](https://github.com/purysho/Mosaic/releases/latest)
+## Download
+
+[![Download for Windows x64](https://img.shields.io/badge/Download-Windows%20x64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-Windows-Setup.exe)
+[![Download for macOS universal](https://img.shields.io/badge/Download-macOS%20Universal-333333?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-macOS.dmg)
+[![Download for Linux AppImage](https://img.shields.io/badge/Download-Linux%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-Linux.AppImage)
+
+The Windows installer is one-click. macOS and Linux builds are not code-signed yet, so the first launch shows a warning — see [Desktop installers](#desktop-installers-windows-macos-linux). Every version is on the [Releases page](https://github.com/purysho/Mosaic/releases).
 
 Mosaic builds thoughtful classroom groups from plain rosters, mandatory rules, preferences and teacher judgement. It runs entirely in the browser: no account, no cloud database, no analytics and no external runtime assets.
 
