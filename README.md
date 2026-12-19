@@ -5,6 +5,8 @@ A free, local-first classroom grouping studio by [Oliver Mclennan / Purysho](htt
 
 ### ▶ [Open Mosaic — live demo](https://purysho.github.io/Mosaic/)
 
+**One-click desktop install:** [Windows](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-Windows-Setup.exe) · [macOS](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-macOS.dmg) · [Linux](https://github.com/purysho/Mosaic/releases/latest/download/Mosaic-Linux.AppImage) · [All downloads](https://github.com/purysho/Mosaic/releases/latest)
+
 Mosaic builds thoughtful classroom groups from plain rosters, mandatory rules, preferences and teacher judgement. It runs entirely in the browser: no account, no cloud database, no analytics and no external runtime assets.
 
 ![Mosaic social preview](marketing/social-preview.png)
